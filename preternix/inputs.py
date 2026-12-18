@@ -231,6 +231,76 @@ class InstagramProfilesInput(TypedDict, total=False):
     """Default: {"useApifyProxy": true}."""
 
 
+class InstagramRelatedInput(TypedDict, total=False):
+    """Input of Instagram Related Profiles Scraper (deepmine/instagram-related-profiles, Actor ID niC7VIZ1k3kvCIDvp)."""
+
+    usernames: Sequence[InputItem]
+    mode: Literal['related', 'profiles']
+    """Default: "related"."""
+    seedDatasetId: str
+    maxDepth: int
+    """Default: 1. From 1 to 11."""
+    maxResultsPerProfile: int
+    """Default: 500. Minimum 1."""
+    includeStats: bool
+    """Default: true."""
+    includeDetails: bool
+    """Default: true."""
+    sortBy: Literal['instagram', 'bestMatch']
+    """Default: "instagram"."""
+    minSimilarityScore: int
+    """From 0 to 100."""
+    minSeedOverlap: int
+    """Default: 1. From 1 to 1000."""
+    taggedNetworkFallback: bool
+    """Default: false."""
+    minFollowers: int
+    """Minimum 0."""
+    maxFollowers: int
+    """Minimum 0."""
+    minPosts: int
+    """Minimum 0."""
+    maxPosts: int
+    """Minimum 0."""
+    minEngagementRate: float
+    """Minimum 0."""
+    maxEngagementRate: float
+    """Minimum 0."""
+    minMedianEngagementRate: float
+    """Minimum 0."""
+    minPostsInPeriod: int
+    """From 0 to 10000."""
+    postsCheckPeriodDays: int
+    """Default: 30. From 1 to 30."""
+    lastPostDays: int
+    """From 0 to 3650."""
+    lastReelDays: int
+    """From 0 to 3650."""
+    isVerified: Literal['yes', 'no']
+    isPrivate: Literal['yes', 'no']
+    isBusinessAccount: Literal['yes', 'no']
+    bioKeywords: Sequence[InputItem]
+    profileCategories: Sequence[InputItem]
+    hasWebsite: Literal['yes', 'no']
+    profileLanguage: Sequence[InputItem]
+    keepUnknownLanguage: bool
+    """Default: false."""
+    maxResults: int
+    """Default: 10000. Minimum 1."""
+    includeReels: bool
+    """Default: true."""
+    includeLatestPosts: bool
+    """Default: false."""
+    includeActivityMetrics: bool
+    """Default: false."""
+    includeContactDetails: bool
+    """Default: false."""
+    contactSearchSeconds: float
+    """Default: 2.5. From 1 to 60."""
+    proxyConfiguration: ProxyConfiguration
+    """Default: {"useApifyProxy": true}."""
+
+
 class TikTokScrapeInput(TypedDict, total=False):
     """Input of TikTok Scraper (deepmine/tiktok-scraper, Actor ID vWLDh80tLmggRWba3)."""
 
@@ -449,6 +519,34 @@ class YouTubeTranscriptsInput(TypedDict, total=False):
     """Default: {"useApifyProxy": true}."""
 
 
+class YouTubeCaptionsInput(TypedDict, total=False):
+    """Input of YouTube Captions API (deepmine/youtube-captions-api, Actor ID NT1UycXdUM4S3eSxK)."""
+
+    urls: Sequence[InputItem]
+    maxVideos: int
+    """Default: 20. From 1 to 10000."""
+    languages: Sequence[InputItem]
+    outputFormat: Literal['segments', 'text', 'srt', 'vtt']
+    """Default: "segments"."""
+    searchQueries: Sequence[InputItem]
+    translation: Literal['machine', 'youtube', 'none']
+    """Default: "machine"."""
+    captionType: Literal['any', 'manual', 'auto']
+    """Default: "any"."""
+    searchShortsOnly: bool
+    """Default: false."""
+    publishedAfter: str
+    publishedBefore: str
+    includeEngagement: bool
+    """Default: true."""
+    includeWordTimings: bool
+    """Default: false."""
+    maxConcurrency: int
+    """Default: 32. From 1 to 32."""
+    proxyConfiguration: ProxyConfiguration
+    """Default: {"useApifyProxy": true}."""
+
+
 class LinkedInJobsInput(TypedDict, total=False):
     """Input of LinkedIn Jobs Scraper (deepmine/linkedin-jobs-search, Actor ID 0IXbIKrdAJaQ1rQVM)."""
 
@@ -505,6 +603,47 @@ class LinkedInJobsInput(TypedDict, total=False):
     geoId: str
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
+
+
+class _GoogleJobsInputRequired(TypedDict):
+    queries: Sequence[InputItem]
+
+
+class GoogleJobsInput(_GoogleJobsInputRequired, total=False):
+    """Input of Google Jobs Scraper (deepmine/google-jobs-scraper, Actor ID VPN5NmiGYyJmwG9Xd)."""
+
+    location: str
+    countryCode: str
+    """Default: "us"."""
+    languageCode: str
+    """Default: "en"."""
+    datePosted: Literal['any', 'today', '3days', 'week', 'month']
+    """Default: "any"."""
+    jobType: Literal['any', 'Full-time', 'Part-time', 'Contract', 'Internship', 'Temporary', 'Freelance']
+    remoteOnly: bool
+    """Default: false."""
+    maxResultsPerQuery: int
+    """Default: 100. Minimum 1."""
+    maxResults: int
+    """Minimum 1."""
+
+
+class JobBoardsInput(TypedDict, total=False):
+    """Input of All-in-One Job Board Scraper (deepmine/all-in-one-job-board-scraper, Actor ID 3e5hxoFyQQTjDtR0A)."""
+
+    boards: Sequence[Literal['all', 'major', 'remoteok', 'remotive', 'himalayas', 'arbeitnow', 'weworkremotely', 'linkedin', 'indeed', 'glassdoor', 'google_jobs', 'greenhouse', 'lever', 'ashby']]
+    """Default: ["all"]."""
+    jobType: Literal['any', 'full-time', 'part-time', 'contract', 'internship']
+    """Default: "any"."""
+    keywords: Sequence[InputItem]
+    location: str
+    remoteOnly: bool
+    """Default: false."""
+    companyCareerUrls: Sequence[InputItem]
+    datePosted: Literal['any', '24h', '7d', '30d']
+    """Default: "any"."""
+    maxResults: int
+    """Default: 100. Minimum 1."""
 
 
 class RedditSearchInput(TypedDict, total=False):
@@ -579,6 +718,83 @@ class RedditSearchInput(TypedDict, total=False):
     includeCommunityRules: bool
     """Default: true."""
     includeCommunityInfo: bool
+    proxyConfiguration: ProxyConfiguration
+    """Default: {"useApifyProxy": true}."""
+
+
+class RedditCommentsInput(TypedDict, total=False):
+    """Input of Reddit Comments Scraper (deepmine/reddit-comments-scraper, Actor ID ahyFINjmc7xFdFeLg)."""
+
+    startUrls: Sequence[InputItem]
+    maxCommentsPerPost: int
+    """Default: 1000. From 1 to 100000."""
+    commentSort: Literal['confidence', 'top', 'new', 'controversial', 'old', 'qa', 'best']
+    """Default: "confidence"."""
+    commentDepth: int
+    """Default: 10. From 1 to 10."""
+    maxItemsPerSource: int
+    """Default: 100. From 1 to 100000."""
+    nestedComments: bool
+    """Default: false."""
+    postedAfter: str
+    postedBefore: str
+    onlyCommentsNewerThan: str
+    includeNSFW: bool
+    """Default: true."""
+    includeSentiment: bool
+    """Default: false."""
+    includeLeadIntent: bool
+    """Default: false."""
+    maxResults: int
+    """Minimum 1."""
+    outputFormat: Literal['standard', 'rag_markdown', 'default', 'rag-markdown']
+    """Default: "standard"."""
+    writeTables: bool
+    proxyConfiguration: ProxyConfiguration
+    """Default: {"useApifyProxy": true}."""
+
+
+class RedditSubredditsInput(TypedDict, total=False):
+    """Input of Subreddit Scraper (deepmine/subreddit-scraper, Actor ID sh3I1h9R7jsOPPUOt)."""
+
+    subreddits: Sequence[InputItem]
+    sort: Literal['hot', 'new', 'top', 'rising', 'controversial']
+    """Default: "hot"."""
+    time: Literal['hour', 'day', 'week', 'month', 'year', 'all']
+    """Default: "day"."""
+    maxItemsPerSource: int
+    """Default: 100. From 1 to 100000."""
+    includeComments: bool
+    """Default: false."""
+    maxCommentsPerPost: int
+    """Default: 100. From 1 to 100000."""
+    commentDepth: int
+    """Default: 10. From 1 to 10."""
+    commentSort: Literal['confidence', 'top', 'new', 'controversial', 'old', 'qa', 'best']
+    """Default: "confidence"."""
+    postedAfter: str
+    postedBefore: str
+    minScore: int
+    """From -100000 to 10000000."""
+    includeNSFW: bool
+    """Default: true."""
+    flair: str
+    minComments: int
+    """Minimum 0."""
+    maxNumComments: int
+    """Minimum 0."""
+    moderatorsOnly: bool
+    """Default: false."""
+    filterKeywords: Sequence[InputItem]
+    excludeKeywords: Sequence[InputItem]
+    includeSentiment: bool
+    """Default: false."""
+    includeLeadIntent: bool
+    """Default: false."""
+    maxResults: int
+    """From 1 to 10000000."""
+    outputFormat: Literal['standard', 'rag_markdown', 'default', 'rag-markdown']
+    """Default: "standard"."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
 
@@ -761,4 +977,4 @@ class GoogleSearchInput(_GoogleSearchInputRequired, total=False):
     """From 1 to 16."""
 
 
-__all__ = ['InputItem', 'ProxyConfiguration', 'GoogleMapsSearchInput', 'GoogleMapsReviewsInput', 'InstagramScrapeInput', 'InstagramReelsSearchInput', 'InstagramProfilesInput', 'TikTokScrapeInput', 'TikTokSearchInput', 'TikTokCommentsInput', 'YouTubeScrapeInput', 'YouTubeTranscriptsInput', 'LinkedInJobsInput', 'RedditSearchInput', 'AmazonProductsInput', 'FacebookPostsInput', 'FacebookCommentsInput', 'MetaAdsSearchInput', 'GoogleSearchInput']
+__all__ = ['InputItem', 'ProxyConfiguration', 'GoogleMapsSearchInput', 'GoogleMapsReviewsInput', 'InstagramScrapeInput', 'InstagramReelsSearchInput', 'InstagramProfilesInput', 'InstagramRelatedInput', 'TikTokScrapeInput', 'TikTokSearchInput', 'TikTokCommentsInput', 'YouTubeScrapeInput', 'YouTubeTranscriptsInput', 'YouTubeCaptionsInput', 'LinkedInJobsInput', 'GoogleJobsInput', 'JobBoardsInput', 'RedditSearchInput', 'RedditCommentsInput', 'RedditSubredditsInput', 'AmazonProductsInput', 'FacebookPostsInput', 'FacebookCommentsInput', 'MetaAdsSearchInput', 'GoogleSearchInput']

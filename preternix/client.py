@@ -244,7 +244,10 @@ class PreternixClient:
         if compat_actor is not None and compat_actor not in info["compatActors"]:
             raise PreternixValidationError(
                 f"compat_actor {compat_actor} has no column map for {info['storeName']}. "
-                f"Available: {', '.join(info['compatActors'])}.")
+                f"Available: {', '.join(info['compatActors']) or 'none'}.")
+        if mode and not info["compatActors"]:
+            raise PreternixValidationError(
+                f"{info['storeName']} has no column map, so compat is not available. Run it without compat.")
         if mode and compat_actor is None:
             compat_actor = info["compatActors"][0]
         return self._start(info, body, run, mode, compat_actor, ())
