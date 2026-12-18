@@ -32,9 +32,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/DeepMine-Research/preternix-sdk-python#readme"
-Repository = "https://github.com/DeepMine-Research/preternix-sdk-python"
-Issues = "https://github.com/DeepMine-Research/preternix-sdk-python/issues"
+Homepage = "https://github.com/Preternix/preternix-sdk-python#readme"
+Repository = "https://github.com/Preternix/preternix-sdk-python"
+Issues = "https://github.com/Preternix/preternix-sdk-python/issues"
 
 [tool.setuptools]
 packages = ["preternix", "preternix._vendor"]
