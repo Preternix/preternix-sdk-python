@@ -49,20 +49,26 @@ CASES = json.loads((HERE / "fixtures/cases.json").read_text(encoding="utf-8"))
 GOLDEN = json.loads((HERE / "fixtures/golden.json").read_text(encoding="utf-8"))
 mapper = load_compat()
 
-# The 17 Preternix Actors: SDK method, Store name, immutable Actor ID, list price per 1,000 rows (Free, Business).
+# The 23 Preternix Actors: SDK method, Store name, immutable Actor ID, list price per 1,000 rows (Free, Business).
 EXPECTED = [
     ("google_maps", "search", "google-maps-scraper", "tCSAxbHnQ5BBxJOFK", 0.07, 0.05),
     ("google_maps", "reviews", "google-maps-reviews-scraper", "ncYI1IULrE3QcWDZj", 0.035, 0.025),
     ("instagram", "scrape", "instagram-scraper", "wUmOKV5HV0IaQ4r4d", 0.12, 0.09),
     ("instagram_reels", "search", "instagram-reels-search", "snzcjRT2aFXVctn7N", 0.65, 0.49),
     ("instagram", "profiles", "instagram-profile-scraper", "1KZWzXLQKCUEM7zyC", 0.59, 0.45),
+    ("instagram", "related", "instagram-related-profiles", "niC7VIZ1k3kvCIDvp", 0.79, 0.59),
     ("tiktok", "scrape", "tiktok-scraper", "vWLDh80tLmggRWba3", 0.25, 0.19),
     ("tiktok", "search", "tiktok-search-api", "1SpIR6vF0cL8oUfaU", 0.24, 0.17),
     ("tiktok", "comments", "tiktok-comments-scraper", "ta2wlC3ylMM9Gio8v", 0.15, 0.1),
     ("youtube", "scrape", "youtube-scraper", "5VwXmeTWZgeo0fxXf", 0.25, 0.19),
     ("youtube", "transcripts", "youtube-transcript-scraper", "OWaOXhgz5ctv4lyHA", 0.39, 0.29),
+    ("youtube", "captions", "youtube-captions-api", "NT1UycXdUM4S3eSxK", 0.39, 0.29),
     ("linkedin", "jobs", "linkedin-jobs-search", "0IXbIKrdAJaQ1rQVM", 0.055, 0.049),
+    ("jobs", "google", "google-jobs-scraper", "VPN5NmiGYyJmwG9Xd", 0.25, 0.19),
+    ("jobs", "boards", "all-in-one-job-board-scraper", "3e5hxoFyQQTjDtR0A", 0.19, 0.15),
     ("reddit", "search", "reddit-scraper", "avf0RUdxmNzcfNrQL", 0.07, 0.05),
+    ("reddit", "comments", "reddit-comments-scraper", "ahyFINjmc7xFdFeLg", 0.15, 0.12),
+    ("reddit", "subreddits", "subreddit-scraper", "sh3I1h9R7jsOPPUOt", 0.07, 0.05),
     ("amazon", "products", "amazon-scraper", "GsN8igy4o34xIpKM8", 0.25, 0.19),
     ("facebook", "posts", "facebook-posts-scraper", "XGivOUAkUfVQgA5h9", 0.69, 0.49),
     ("facebook", "comments", "facebook-comments-scraper", "zr30S8WDFvgRPbIBF", 0.15, 0.12),
@@ -165,11 +171,11 @@ class SdkTests(unittest.TestCase):
         with MockApify() as m:
             client = make_client(m)
             for res, method, _name, actor_id, _free, _business in EXPECTED:
-                payload = {"queries": ["coffee"]} if res == "google_search" else {}
+                payload = {"queries": ["coffee"]} if res == "google_search" or (res, method) == ("jobs", "google") else {}
                 run = getattr(getattr(client, res), method)(payload, wait_secs=0)
                 self.assertEqual(run.actor_id, actor_id)
                 self.assertEqual(starts(m)[-1].path, f"/v2/acts/{actor_id}/runs")
-            self.assertEqual(len(starts(m)), 17)
+            self.assertEqual(len(starts(m)), 23)
             for ref in ("google-maps-scraper", "deepmine/google-maps-scraper", "deepmine~google-maps-scraper",
                         "tCSAxbHnQ5BBxJOFK", "https://apify.com/deepmine/google-maps-scraper"):
                 client.actor(ref).start({"searchStringsArray": ["cafe"]})
@@ -179,8 +185,8 @@ class SdkTests(unittest.TestCase):
                 client.actor("compass/crawler-google-places")
 
     def test_t05_catalog_parity(self) -> None:
-        """T05 catalog matches the 17 Actor IDs, 20 previous Actors and Dec 17 prices"""
-        self.assertEqual(len(ACTORS), 17)
+        """T05 catalog matches the 23 Actor IDs, 20 previous Actors and Dec 17 prices"""
+        self.assertEqual(len(ACTORS), 23)
         self.assertEqual(len(PREVIOUS_ACTORS), 20)
         for res, method, name, actor_id, free, business in EXPECTED:
             a = ACTORS[name]
@@ -204,8 +210,10 @@ class SdkTests(unittest.TestCase):
             p = PREVIOUS_ACTORS[r["rival"]]
             self.assertEqual([p["actorId"], p["replacedById"], ACTORS[p["replacedBy"]]["storeName"]],
                              [r["rivalId"], r["targetId"], r["target"]])
+        native = json.loads((PKG.parent / "tools/native-snapshot.json").read_text(encoding="utf-8"))
         for a in ACTORS.values():
-            live = snap["actors"][a["storeName"]]
+            live = snap["actors"].get(a["storeName"]) or native["actors"][a["storeName"]]
+            self.assertEqual(not a["compatActors"], a["storeName"] in native["actors"], a["storeName"])
             self.assertEqual(live["id"], a["id"])
             for event, info in live["pricing"]["events"].items():
                 for tier in ("FREE", "BRONZE", "SILVER", "GOLD"):
@@ -547,6 +555,22 @@ class SdkTests(unittest.TestCase):
         with MockApify() as m:
             make_client(m, user_agent="my-app/2.1").google_maps.reviews({"placeIds": ["ChIJN1t_tDeuEmsRUsoyG83frY4"]}, wait_secs=0)
             self.assertEqual(m.requests[0].headers["user-agent"], f"preternix-sdk-python/{__version__} my-app/2.1")
+
+    def test_t24_native_actors(self) -> None:
+        """T24 Actors without a column map run with Preternix columns and refuse compat before starting"""
+        with MockApify() as m:
+            client = make_client(m)
+            for name in ("instagram-related-profiles", "youtube-captions-api", "reddit-comments-scraper",
+                         "subreddit-scraper", "google-jobs-scraper", "all-in-one-job-board-scraper"):
+                self.assertEqual(tuple(ACTORS[name]["compatActors"]), ())
+            with self.assertRaises(PreternixValidationError):
+                client.reddit.comments({"startUrls": [{"url": "https://www.reddit.com/r/a/comments/1/"}]}, compat="rival")
+            with self.assertRaisesRegex(PreternixValidationError, "no column map"):
+                client.jobs.google({"queries": ["nurse"]}, compat="merge")
+            self.assertEqual(len(starts(m)), 0)
+            run = client.youtube.captions({"urls": ["https://www.youtube.com/watch?v=9bZkp7q19f0"]}, wait_secs=0)
+            self.assertEqual(run.actor_id, "NT1UycXdUM4S3eSxK")
+            self.assertEqual(starts(m)[-1].query, {"memory": "512", "maxTotalChargeUsd": "5"})
 
 
 if __name__ == "__main__":

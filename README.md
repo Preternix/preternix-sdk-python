@@ -2,7 +2,7 @@
 
 # preternix
 
-Run 17 Apify Actors from Python. Start a search, page through the results or reattach to a run by ID. The SDK requires Python 3.10+ and has no runtime dependencies.
+Run 23 Apify Actors from Python. Start a search, page through the results or reattach to a run by ID. The SDK requires Python 3.10+ and has no runtime dependencies.
 
 - **Inputs** follow the bundled Apify schemas. Your editor can check field names and allowed values before you start a paid run.
 - **Billing** defaults to a cap of 5 USD per run. The quick start caps one run at 0.10 USD. Apify bills the account linked to your token.
@@ -62,13 +62,19 @@ Prices are the list price per 1,000 result rows on the Apify Free and Business p
 | Instagram | `client.instagram.scrape()` | [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | `wUmOKV5HV0IaQ4r4d` | $0.12 / $0.09 | `apify/instagram-scraper` |
 | Instagram | `client.instagram_reels.search()` | [Instagram Reels Search](https://apify.com/deepmine/instagram-reels-search) | `snzcjRT2aFXVctn7N` | $0.65 / $0.49 | `apify/instagram-reel-scraper` |
 | Instagram | `client.instagram.profiles()` | [Instagram Profile Scraper](https://apify.com/deepmine/instagram-profile-scraper) | `1KZWzXLQKCUEM7zyC` | $0.59 / $0.45 | `apify/instagram-profile-scraper` |
+| Instagram | `client.instagram.related()` | [Instagram Related Profiles Scraper](https://apify.com/deepmine/instagram-related-profiles) | `niC7VIZ1k3kvCIDvp` | $0.79 / $0.59 | none, Preternix columns only |
 | TikTok | `client.tiktok.scrape()` | [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | `vWLDh80tLmggRWba3` | $0.25 / $0.19 | `clockworks/tiktok-scraper` |
 | TikTok | `client.tiktok.search()` | [TikTok Search API & Scraper: Video Search by Keyword](https://apify.com/deepmine/tiktok-search-api) | `1SpIR6vF0cL8oUfaU` | $0.24 / $0.17 | `xmolodtsov/tiktok-search-scraper` |
 | TikTok | `client.tiktok.comments()` | [TikTok Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper) | `ta2wlC3ylMM9Gio8v` | $0.15 / $0.10 | `clockworks/tiktok-comments-scraper` |
 | YouTube | `client.youtube.scrape()` | [YouTube Scraper](https://apify.com/deepmine/youtube-scraper) | `5VwXmeTWZgeo0fxXf` | $0.25 / $0.19 | `streamers/youtube-scraper` |
 | YouTube | `client.youtube.transcripts()` | [YouTube Transcript Scraper](https://apify.com/deepmine/youtube-transcript-scraper) | `OWaOXhgz5ctv4lyHA` | $0.39 / $0.29 | `pintostudio/youtube-transcript-scraper` |
+| YouTube | `client.youtube.captions()` | [YouTube Captions API](https://apify.com/deepmine/youtube-captions-api) | `NT1UycXdUM4S3eSxK` | $0.39 / $0.29 | none, Preternix columns only |
 | LinkedIn | `client.linkedin.jobs()` | [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) | `0IXbIKrdAJaQ1rQVM` | $0.055 / $0.049 | `curious_coder/linkedin-jobs-scraper`, `valig/linkedin-jobs-scraper` |
+| Google Jobs | `client.jobs.google()` | [Google Jobs Scraper](https://apify.com/deepmine/google-jobs-scraper) | `VPN5NmiGYyJmwG9Xd` | $0.25 / $0.19 | none, Preternix columns only |
+| Job boards | `client.jobs.boards()` | [All-in-One Job Board Scraper](https://apify.com/deepmine/all-in-one-job-board-scraper) | `3e5hxoFyQQTjDtR0A` | $0.19 / $0.15 | none, Preternix columns only |
 | Reddit | `client.reddit.search()` | [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) | `avf0RUdxmNzcfNrQL` | $0.07 / $0.05 | `trudax/reddit-scraper-lite`, `automation-lab/reddit-scraper` |
+| Reddit | `client.reddit.comments()` | [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | `ahyFINjmc7xFdFeLg` | $0.15 / $0.12 | none, Preternix columns only |
+| Reddit | `client.reddit.subreddits()` | [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | `sh3I1h9R7jsOPPUOt` | $0.07 / $0.05 | none, Preternix columns only |
 | Amazon | `client.amazon.products()` | [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) | `GsN8igy4o34xIpKM8` | $0.25 / $0.19 | `junglee/amazon-crawler` |
 | Facebook | `client.facebook.posts()` | [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) | `XGivOUAkUfVQgA5h9` | $0.69 / $0.49 | `apify/facebook-posts-scraper` |
 | Facebook | `client.facebook.comments()` | [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper) | `zr30S8WDFvgRPbIBF` | $0.15 / $0.12 | `apify/facebook-comments-scraper` |

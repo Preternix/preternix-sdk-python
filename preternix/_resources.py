@@ -8,18 +8,24 @@ from ._catalog import (
     AmazonProductsCompatActor,
     FacebookCommentsCompatActor,
     FacebookPostsCompatActor,
+    GoogleJobsCompatActor,
     GoogleMapsReviewsCompatActor,
     GoogleMapsSearchCompatActor,
     GoogleSearchCompatActor,
     InstagramProfilesCompatActor,
     InstagramReelsSearchCompatActor,
+    InstagramRelatedCompatActor,
     InstagramScrapeCompatActor,
+    JobBoardsCompatActor,
     LinkedInJobsCompatActor,
     MetaAdsSearchCompatActor,
+    RedditCommentsCompatActor,
     RedditSearchCompatActor,
+    RedditSubredditsCompatActor,
     TikTokCommentsCompatActor,
     TikTokScrapeCompatActor,
     TikTokSearchCompatActor,
+    YouTubeCaptionsCompatActor,
     YouTubeScrapeCompatActor,
     YouTubeTranscriptsCompatActor,
 )
@@ -27,18 +33,24 @@ from .inputs import (
     AmazonProductsInput,
     FacebookCommentsInput,
     FacebookPostsInput,
+    GoogleJobsInput,
     GoogleMapsReviewsInput,
     GoogleMapsSearchInput,
     GoogleSearchInput,
     InstagramProfilesInput,
     InstagramReelsSearchInput,
+    InstagramRelatedInput,
     InstagramScrapeInput,
+    JobBoardsInput,
     LinkedInJobsInput,
     MetaAdsSearchInput,
+    RedditCommentsInput,
     RedditSearchInput,
+    RedditSubredditsInput,
     TikTokCommentsInput,
     TikTokScrapeInput,
     TikTokSearchInput,
+    YouTubeCaptionsInput,
     YouTubeScrapeInput,
     YouTubeTranscriptsInput,
 )
@@ -146,6 +158,28 @@ class InstagramResource:
         Price per 1,000 profile rows: $0.59 on the Free plan, $0.45 on Business.
         """
         return self._client._invoke('instagram-profile-scraper', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
+    def related(
+        self,
+        input: InstagramRelatedInput | None = None,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: InstagramRelatedCompatActor | None = None,
+    ) -> "Run":
+        """Run Instagram Related Profiles Scraper (deepmine/instagram-related-profiles) by its immutable Actor ID niC7VIZ1k3kvCIDvp.
+
+        Price per 1,000 profile rows: $0.79 on the Free plan, $0.59 on Business.
+        """
+        return self._client._invoke('instagram-related-profiles', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
             timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
             build=build, compat=compat, compat_actor=compat_actor))
@@ -303,6 +337,28 @@ class YoutubeResource:
             timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
             build=build, compat=compat, compat_actor=compat_actor))
 
+    def captions(
+        self,
+        input: YouTubeCaptionsInput | None = None,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: YouTubeCaptionsCompatActor | None = None,
+    ) -> "Run":
+        """Run YouTube Captions API (deepmine/youtube-captions-api) by its immutable Actor ID NT1UycXdUM4S3eSxK.
+
+        Price per 1,000 transcript rows: $0.39 on the Free plan, $0.29 on Business.
+        """
+        return self._client._invoke('youtube-captions-api', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
 
 class LinkedinResource:
     """LinkedIn job listings."""
@@ -333,6 +389,57 @@ class LinkedinResource:
             build=build, compat=compat, compat_actor=compat_actor))
 
 
+class JobsResource:
+    """Jobs from Google Jobs, or from 12 job boards in one run."""
+
+    def __init__(self, client: "PreternixClient") -> None:
+        self._client = client
+
+    def google(
+        self,
+        input: GoogleJobsInput,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: GoogleJobsCompatActor | None = None,
+    ) -> "Run":
+        """Run Google Jobs Scraper (deepmine/google-jobs-scraper) by its immutable Actor ID VPN5NmiGYyJmwG9Xd.
+
+        Price per 1,000 job rows: $0.25 on the Free plan, $0.19 on Business.
+        """
+        return self._client._invoke('google-jobs-scraper', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
+    def boards(
+        self,
+        input: JobBoardsInput | None = None,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: JobBoardsCompatActor | None = None,
+    ) -> "Run":
+        """Run All-in-One Job Board Scraper (deepmine/all-in-one-job-board-scraper) by its immutable Actor ID 3e5hxoFyQQTjDtR0A.
+
+        Price per 1,000 job rows: $0.19 on the Free plan, $0.15 on Business.
+        """
+        return self._client._invoke('all-in-one-job-board-scraper', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
+
 class RedditResource:
     """Reddit posts, comments, communities and users."""
 
@@ -357,6 +464,50 @@ class RedditResource:
         Price per 1,000 result rows: $0.07 on the Free plan, $0.05 on Business.
         """
         return self._client._invoke('reddit-scraper', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
+    def comments(
+        self,
+        input: RedditCommentsInput | None = None,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: RedditCommentsCompatActor | None = None,
+    ) -> "Run":
+        """Run Reddit Comments Scraper (deepmine/reddit-comments-scraper) by its immutable Actor ID ahyFINjmc7xFdFeLg.
+
+        Price per 1,000 result rows: $0.15 on the Free plan, $0.12 on Business.
+        """
+        return self._client._invoke('reddit-comments-scraper', input, dict(
+            max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
+            timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
+            build=build, compat=compat, compat_actor=compat_actor))
+
+    def subreddits(
+        self,
+        input: RedditSubredditsInput | None = None,
+        *,
+        max_total_charge_usd: float | None = None,
+        memory_mbytes: int | None = None,
+        timeout_secs: float | None = None,
+        wait_secs: float | None = None,
+        abort_on_timeout: bool | None = None,
+        build: str | None = None,
+        compat: CompatMode | None = None,
+        compat_actor: RedditSubredditsCompatActor | None = None,
+    ) -> "Run":
+        """Run Subreddit Scraper (deepmine/subreddit-scraper) by its immutable Actor ID sh3I1h9R7jsOPPUOt.
+
+        Price per 1,000 result rows: $0.07 on the Free plan, $0.05 on Business.
+        """
+        return self._client._invoke('subreddit-scraper', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
             timeout_secs=timeout_secs, wait_secs=wait_secs, abort_on_timeout=abort_on_timeout,
             build=build, compat=compat, compat_actor=compat_actor))
@@ -508,6 +659,7 @@ def create_resources(client: "PreternixClient") -> dict[str, Any]:
         'tiktok': TiktokResource(client),
         'youtube': YoutubeResource(client),
         'linkedin': LinkedinResource(client),
+        'jobs': JobsResource(client),
         'reddit': RedditResource(client),
         'amazon': AmazonResource(client),
         'facebook': FacebookResource(client),
