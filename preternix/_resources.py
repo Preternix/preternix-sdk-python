@@ -133,7 +133,7 @@ class InstagramResource:
     ) -> "Run":
         """Run Instagram Scraper (deepmine/instagram-scraper) by its immutable Actor ID wUmOKV5HV0IaQ4r4d.
 
-        Price per 1,000 result rows: $0.12 on the Free plan, $0.09 on Business.
+        Price per 1,000 result rows: $0.08 on the Free plan, $0.08 on Business.
         """
         return self._client._invoke('instagram-scraper', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
@@ -155,7 +155,7 @@ class InstagramResource:
     ) -> "Run":
         """Run Instagram Profile Scraper (deepmine/instagram-profile-scraper) by its immutable Actor ID 1KZWzXLQKCUEM7zyC.
 
-        Price per 1,000 profile rows: $0.59 on the Free plan, $0.45 on Business.
+        Price per 1,000 profile rows: $0.49 on the Free plan, $0.45 on Business.
         """
         return self._client._invoke('instagram-profile-scraper', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
@@ -177,7 +177,7 @@ class InstagramResource:
     ) -> "Run":
         """Run Instagram Related Profiles Scraper (deepmine/instagram-related-profiles) by its immutable Actor ID niC7VIZ1k3kvCIDvp.
 
-        Price per 1,000 profile rows: $0.79 on the Free plan, $0.59 on Business.
+        Price per 1,000 profile rows: $0.29 on the Free plan, $0.25 on Business.
         """
         return self._client._invoke('instagram-related-profiles', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
@@ -235,7 +235,7 @@ class TiktokResource:
     ) -> "Run":
         """Run TikTok Scraper (deepmine/tiktok-scraper) by its immutable Actor ID vWLDh80tLmggRWba3.
 
-        Price per 1,000 video rows: $0.25 on the Free plan, $0.19 on Business.
+        Price per 1,000 video rows: $0.17 on the Free plan, $0.15 on Business.
         """
         return self._client._invoke('tiktok-scraper', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,
@@ -257,7 +257,7 @@ class TiktokResource:
     ) -> "Run":
         """Run TikTok Search API & Scraper: Video Search by Keyword (deepmine/tiktok-search-api) by its immutable Actor ID 1SpIR6vF0cL8oUfaU.
 
-        Price per 1,000 result rows: $0.24 on the Free plan, $0.17 on Business.
+        Price per 1,000 result rows: $0.15 on the Free plan, $0.12 on Business.
         """
         return self._client._invoke('tiktok-search-api', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,

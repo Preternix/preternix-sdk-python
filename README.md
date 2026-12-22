@@ -52,19 +52,19 @@ reels = client.instagram_reels.search({"keywords": ["latte art"], "maxResultsPer
 
 ## Actors and methods
 
-Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 15, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.24 per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
+Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 21, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.15 (Free) or $0.12 (Business) per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
 
 <!-- BEGIN ACTORS -->
 | Platform | Method | Preternix Actor | Actor ID | Per 1,000 rows, Free / Business | Column names `compat` can return |
 |---|---|---|---|---:|---|
 | Google Maps | `client.google_maps.search()` | [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | `tCSAxbHnQ5BBxJOFK` | $0.07 / $0.05 | `compass/crawler-google-places`, `lukaskrivka/google-maps-with-contact-details` |
 | Google Maps | `client.google_maps.reviews()` | [Google Maps Reviews Scraper](https://apify.com/deepmine/google-maps-reviews-scraper) | `ncYI1IULrE3QcWDZj` | $0.035 / $0.025 | `compass/google-maps-reviews-scraper` |
-| Instagram | `client.instagram.scrape()` | [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | `wUmOKV5HV0IaQ4r4d` | $0.12 / $0.09 | `apify/instagram-scraper` |
+| Instagram | `client.instagram.scrape()` | [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | `wUmOKV5HV0IaQ4r4d` | $0.08 / $0.08 | `apify/instagram-scraper` |
 | Instagram | `client.instagram_reels.search()` | [Instagram Reels Search](https://apify.com/deepmine/instagram-reels-search) | `snzcjRT2aFXVctn7N` | $0.65 / $0.49 | `apify/instagram-reel-scraper` |
-| Instagram | `client.instagram.profiles()` | [Instagram Profile Scraper](https://apify.com/deepmine/instagram-profile-scraper) | `1KZWzXLQKCUEM7zyC` | $0.59 / $0.45 | `apify/instagram-profile-scraper` |
-| Instagram | `client.instagram.related()` | [Instagram Related Profiles Scraper](https://apify.com/deepmine/instagram-related-profiles) | `niC7VIZ1k3kvCIDvp` | $0.79 / $0.59 | none, Preternix columns only |
-| TikTok | `client.tiktok.scrape()` | [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | `vWLDh80tLmggRWba3` | $0.25 / $0.19 | `clockworks/tiktok-scraper` |
-| TikTok | `client.tiktok.search()` | [TikTok Search API & Scraper: Video Search by Keyword](https://apify.com/deepmine/tiktok-search-api) | `1SpIR6vF0cL8oUfaU` | $0.24 / $0.17 | `xmolodtsov/tiktok-search-scraper` |
+| Instagram | `client.instagram.profiles()` | [Instagram Profile Scraper](https://apify.com/deepmine/instagram-profile-scraper) | `1KZWzXLQKCUEM7zyC` | $0.49 / $0.45 | `apify/instagram-profile-scraper` |
+| Instagram | `client.instagram.related()` | [Instagram Related Profiles Scraper](https://apify.com/deepmine/instagram-related-profiles) | `niC7VIZ1k3kvCIDvp` | $0.29 / $0.25 | none, Preternix columns only |
+| TikTok | `client.tiktok.scrape()` | [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | `vWLDh80tLmggRWba3` | $0.17 / $0.15 | `clockworks/tiktok-scraper` |
+| TikTok | `client.tiktok.search()` | [TikTok Search API & Scraper: Video Search by Keyword](https://apify.com/deepmine/tiktok-search-api) | `1SpIR6vF0cL8oUfaU` | $0.15 / $0.12 | `xmolodtsov/tiktok-search-scraper` |
 | TikTok | `client.tiktok.comments()` | [TikTok Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper) | `ta2wlC3ylMM9Gio8v` | $0.15 / $0.10 | `clockworks/tiktok-comments-scraper` |
 | YouTube | `client.youtube.scrape()` | [YouTube Scraper](https://apify.com/deepmine/youtube-scraper) | `5VwXmeTWZgeo0fxXf` | $0.25 / $0.19 | `streamers/youtube-scraper` |
 | YouTube | `client.youtube.transcripts()` | [YouTube Transcript Scraper](https://apify.com/deepmine/youtube-transcript-scraper) | `OWaOXhgz5ctv4lyHA` | $0.39 / $0.29 | `pintostudio/youtube-transcript-scraper` |
