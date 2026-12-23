@@ -2,6 +2,28 @@
 
 # preternix
 
+**4x to 30x cheaper on the ten jobs below. $0 start fee. No login or cookies for the sites.** Change one call and keep your saved input:
+
+```diff
+- run = apify.actor("compass/crawler-google-places").call(run_input=saved_input)
++ run = client.drop_in("compass/crawler-google-places").call(saved_input)
+```
+
+| Job | You use today | Call | Starter | Business | Cheaper |
+|---|---|---|---:|---:|---:|
+| Google Maps places | `compass/crawler-google-places` | `client.google_maps.search()` | $3.00 to **$0.07** | $1.50 to **$0.05** | **30x** |
+| Instagram posts | `apify/instagram-scraper` | `client.instagram.scrape()` | $2.30 to **$0.08** | $1.50 to **$0.08** | **18x** |
+| TikTok videos | `clockworks/tiktok-scraper` | `client.tiktok.scrape()` | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
+| YouTube videos | `streamers/youtube-scraper` | `client.youtube.scrape()` | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** |
+| LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | `client.linkedin.jobs()` | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
+| Facebook posts | `apify/facebook-posts-scraper` | `client.facebook.posts()` | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** |
+| Facebook comments | `apify/facebook-comments-scraper` | `client.facebook.comments()` | $2.00 to **$0.15** | $1.40 to **$0.12** | **11x** |
+| Meta Ad Library ads | `curious_coder/facebook-ads-library-scraper` | `client.meta_ads.search()` | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** |
+| Reddit posts | `automation-lab/reddit-scraper` | `client.reddit.search()` | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
+| Amazon products | `junglee/Amazon-crawler` | `client.amazon.products()` | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
+
 Run 23 Apify Actors from Python. Start a search, page through the results or reattach to a run by ID. The SDK requires Python 3.10+ and has no runtime dependencies.
 
 - **Inputs** follow the bundled Apify schemas. Your editor can check field names and allowed values before you start a paid run.
@@ -52,7 +74,7 @@ reels = client.instagram_reels.search({"keywords": ["latte art"], "maxResultsPer
 
 ## Actors and methods
 
-Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 21, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.15 (Free) or $0.12 (Business) per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
+Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 22, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.15 (Free) or $0.12 (Business) per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
 
 <!-- BEGIN ACTORS -->
 | Platform | Method | Preternix Actor | Actor ID | Per 1,000 rows, Free / Business | Column names `compat` can return |

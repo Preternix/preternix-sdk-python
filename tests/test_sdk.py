@@ -227,6 +227,16 @@ class SdkTests(unittest.TestCase):
             a = next(x for x in ACTORS.values() if x["id"] == actor_id)
             self.assertEqual([a["pricePer1000Usd"]["FREE"], a["pricePer1000Usd"]["GOLD"]], [free, business], line)
 
+    def test_readme_opening_table_quotes_the_catalog_prices(self) -> None:
+        """The side-by-side table at the top of the README matches the bundled prices and methods"""
+        lead = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8").split("## Install")[0]
+        rows = re.findall(r"^\| [^|]+ \| `([^`]+)` \| `client\.([\w.]+)\(\)` \| \$[\d.]+ to \*\*\$([\d.]+)\*\* \| \$[\d.]+ to \*\*\$([\d.]+)\*\* \| \*\*\d+x\*\* \|$", lead, re.M)
+        self.assertEqual(len(rows), 10)
+        for previous, method, starter, business in rows:
+            actor = ACTORS[PREVIOUS_ACTORS[previous.lower()]["replacedBy"]]
+            self.assertEqual(actor["method"], method)
+            self.assertEqual([actor["pricePer1000Usd"]["BRONZE"], actor["pricePer1000Usd"]["GOLD"]], [float(starter), float(business)], previous)
+
     def test_t06_defaults(self) -> None:
         """T06 sends 512 MB memory, a 5 USD spend cap and the input as JSON by default"""
         with MockApify() as m:

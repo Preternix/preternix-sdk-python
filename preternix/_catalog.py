@@ -5,9 +5,9 @@ from __future__ import annotations
 from types import MappingProxyType
 from typing import Any, Literal, Mapping
 
-CATALOG_CHECKED_AT = '2026-12-22T01:58:13Z'
+CATALOG_CHECKED_AT = '2026-12-23T00:31:39Z'
 COMPAT_VERSION = '2.0.0'
-COMPAT_SHA256 = '1486043b6e16deaeab1c4cd6b598fab12c55c9270ac72c8e47256df98986f563'
+COMPAT_SHA256 = 'ed363bcb6ddc8222fa88bb7b384349280e4543b2e4b0314a8a1af7b6db8c6492'
 
 PriceTier = Literal['FREE', 'BRONZE', 'SILVER', 'GOLD']
 Plan = Literal['free', 'starter', 'scale', 'business']

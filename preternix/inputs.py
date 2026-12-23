@@ -104,6 +104,10 @@ class GoogleMapsReviewsInput(TypedDict, total=False):
     reviewsEndDate: str
     reviewsFilterString: str
     """Default: ""."""
+    reviewsMaxStars: int
+    """From 0 to 5."""
+    reviewsMinStars: int
+    """From 0 to 5."""
     searchStringsArray: Sequence[InputItem]
     locationQuery: str
     maxCrawledPlacesPerSearch: int
@@ -191,6 +195,8 @@ class InstagramReelsSearchInput(TypedDict, total=False):
     includeVideoUrl: bool
     """Default: true."""
     keywordMatchMode: Literal['smart', 'exact']
+    outputFormat: str
+    """Default: "auto"."""
     query: str
     queries: Sequence[InputItem]
     username: str | Sequence[InputItem]
@@ -313,6 +319,8 @@ class TikTokScrapeInput(TypedDict, total=False):
     """Minimum 0."""
     resultsPerInput: int
     """Minimum 1."""
+    includeSubtitles: bool
+    """Default: false."""
     postedAfter: str
     postedBefore: str
     sortOrder: Literal['relevance', 'mostRecent', 'mostViews', 'mostLikes']
@@ -333,8 +341,6 @@ class TikTokScrapeInput(TypedDict, total=False):
     maxPostsPerAuthor: int
     """Minimum 0."""
     uniqueAuthors: bool
-    includeSubtitles: bool
-    """Default: false."""
     maxCommentsPerVideo: int
     """Default: 0. From 0 to 500."""
     includeReplies: bool
@@ -444,6 +450,11 @@ class TikTokCommentsInput(TypedDict, total=False):
     postedBefore: str
     excludePinnedPosts: bool
     """Default: false."""
+    hashtags: Sequence[InputItem]
+    videosPerHashtag: int
+    """Default: 10. Minimum 1."""
+    maxItems: int
+    """Default: 0. Minimum 0."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
 
@@ -550,6 +561,7 @@ class YouTubeCaptionsInput(TypedDict, total=False):
 class LinkedInJobsInput(TypedDict, total=False):
     """Input of LinkedIn Jobs Scraper (deepmine/linkedin-jobs-search, Actor ID 0IXbIKrdAJaQ1rQVM)."""
 
+    searchUrls: Sequence[InputItem]
     keywords: str
     location: str
     postedWithin: Literal['pastHour', 'past24Hours', 'pastWeek', 'pastMonth', 'anyTime']
@@ -563,12 +575,11 @@ class LinkedInJobsInput(TypedDict, total=False):
     fastMode: bool
     """Default: false."""
     includeCompanyDetails: bool
-    """Default: false."""
-    searchUrls: Sequence[InputItem]
-    sortBy: Literal['relevance', 'newest']
+    """Default: true."""
+    sortBy: Literal['relevance', 'newest', 'relevant', 'recent']
     """Default: "relevance"."""
     employmentTypes: Sequence[Literal['Full-time', 'Part-time', 'Contract', 'Temporary', 'Internship', 'Volunteer', 'Other']]
-    experienceLevels: Sequence[Literal['Internship', 'Entry level', 'Associate', 'Mid-Senior level', 'Director', 'Executive', 'Not Applicable']]
+    experienceLevels: Sequence[Literal['Internship', 'Entry level', 'Associate', 'Mid-Senior level', 'Director', 'Executive', 'Not Applicable', '1', '2', '3', '4', '5', '6']]
     workplaceTypes: Sequence[Literal['On-site', 'Hybrid', 'Remote']]
     industries: Sequence[InputItem]
     minSalary: str
@@ -601,6 +612,8 @@ class LinkedInJobsInput(TypedDict, total=False):
     monitorName: str
     monitorFirstRun: Literal['deliver', 'baseline']
     geoId: str
+    outputCompatibility: Literal['auto', 'native', 'curious_coder', 'valig', 'bebity', 'kaix']
+    """Default: "auto"."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
 
@@ -653,8 +666,12 @@ class RedditSearchInput(TypedDict, total=False):
     searches: Sequence[InputItem]
     maxResults: int
     """Minimum 1."""
+    maxItemsPerSource: int
+    """Default: 100. From 1 to 100000."""
+    includeComments: bool
+    """Default: false."""
     subreddits: Sequence[InputItem]
-    sort: Literal['hot', 'new', 'top', 'rising', 'controversial', 'relevance', 'comments']
+    sort: Literal['', 'hot', 'new', 'top', 'rising', 'controversial', 'relevance', 'comments']
     time: Literal['hour', 'day', 'week', 'month', 'year', 'all']
     users: Sequence[InputItem]
     userContent: Sequence[Literal['profile', 'posts', 'comments']]
@@ -670,13 +687,11 @@ class RedditSearchInput(TypedDict, total=False):
     """Default: "any"."""
     maximizeCoverage: bool
     """Default: false."""
-    includeComments: bool
-    """Default: false."""
     maxCommentsPerPost: int
     """Default: 100. From 1 to 100000."""
     commentDepth: int
     """Default: 10. From 1 to 10."""
-    commentSort: Literal['confidence', 'top', 'new', 'controversial', 'old', 'qa']
+    commentSort: Literal['confidence', 'top', 'new', 'controversial', 'old', 'qa', 'best']
     """Default: "confidence"."""
     nestedComments: bool
     commentContextMode: bool
@@ -705,15 +720,13 @@ class RedditSearchInput(TypedDict, total=False):
     """Default: false."""
     includeLeadIntent: bool
     """Default: false."""
-    maxItemsPerSource: int
-    """Default: 100. From 1 to 100000."""
     fastMode: bool
     """Default: false."""
     monitorMode: bool
     """Default: false."""
     onlyNewPosts: bool
     """Default: false."""
-    outputFormat: Literal['standard', 'rag_markdown', 'default', 'jsonl-finetune']
+    outputFormat: Literal['standard', 'rag_markdown', 'default', 'jsonl-finetune', 'auto', 'native', 'trudax', 'rag-markdown']
     """Default: "standard"."""
     includeCommunityRules: bool
     """Default: true."""
@@ -815,7 +828,7 @@ class AmazonProductsInput(TypedDict, total=False):
     asins: Sequence[InputItem]
     domain: str
     """Default: "www.amazon.com"."""
-    sort: Literal['featured', 'price-asc', 'price-desc', 'avg-review', 'newest', 'best-sellers']
+    sort: Literal['featured', 'price-asc', 'price-desc', 'avg-review', 'newest', 'best-sellers', 'relevance', 'price-low-to-high', 'price-high-to-low', 'avg-customer-review', 'newest-arrivals']
     """Default: "featured"."""
     includeSponsored: bool
     """Default: true."""
@@ -830,6 +843,8 @@ class AmazonProductsInput(TypedDict, total=False):
     countryCode: str
     maxProductVariantsAsSeparateResults: int
     """Default: 0. Minimum 0."""
+    outputFormat: str
+    """Default: "auto"."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
     maxSearchPagesPerStartUrl: int
@@ -902,6 +917,7 @@ class FacebookCommentsInput(TypedDict, total=False):
 class MetaAdsSearchInput(TypedDict, total=False):
     """Input of Facebook (Meta) Ads Library Scraper (deepmine/meta-ad-library, Actor ID wzZZyjZ3cBiGxpCix)."""
 
+    startUrls: Sequence[InputItem]
     searchQueries: Sequence[InputItem]
     advertisers: Sequence[InputItem]
     country: str
@@ -920,12 +936,10 @@ class MetaAdsSearchInput(TypedDict, total=False):
     """Default: false."""
     onlyTotal: bool
     """Default: false."""
-    startUrls: Sequence[InputItem]
     adIds: Sequence[InputItem]
     sortBy: str
     """Default: "impressions"."""
     activeStatus: str
-    """Default: "active"."""
     mediaType: str
     """Default: "all"."""
     adType: str
@@ -937,8 +951,11 @@ class MetaAdsSearchInput(TypedDict, total=False):
     """Default: false."""
     dateFrom: str
     dateTo: str
+    outputFormat: str
+    """Default: "auto"."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
+    monitorHistoryStore: str
 
 
 class _GoogleSearchInputRequired(TypedDict):
