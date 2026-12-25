@@ -563,7 +563,7 @@ class FacebookResource:
     ) -> "Run":
         """Run Facebook Posts Scraper (deepmine/facebook-posts-scraper) by its immutable Actor ID XGivOUAkUfVQgA5h9.
 
-        Price per 1,000 post rows: $0.69 on the Free plan, $0.49 on Business.
+        Price per 1,000 post rows: $0.45 on the Free plan, $0.34 on Business.
         """
         return self._client._invoke('facebook-posts-scraper', input, dict(
             max_total_charge_usd=max_total_charge_usd, memory_mbytes=memory_mbytes,

@@ -457,6 +457,8 @@ class TikTokCommentsInput(TypedDict, total=False):
     """Default: 0. Minimum 0."""
     proxyConfiguration: ProxyConfiguration
     """Default: {"useApifyProxy": true}."""
+    outputFormat: str
+    """Default: "auto"."""
 
 
 class YouTubeScrapeInput(TypedDict, total=False):

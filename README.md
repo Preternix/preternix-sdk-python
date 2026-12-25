@@ -2,7 +2,9 @@
 
 # preternix
 
-**4x to 30x cheaper on the ten jobs below. $0 start fee. No login or cookies for the sites.** Change one call and keep your saved input:
+## Switch from Compass, Clockworks, Streamers or Apify in 10 seconds
+
+**5x to 30x cheaper on the ten jobs below. $0 start fee. No login or cookies for the sites.** Change one call and keep your saved input:
 
 ```diff
 - run = apify.actor("compass/crawler-google-places").call(run_input=saved_input)
@@ -16,13 +18,13 @@
 | TikTok videos | `clockworks/tiktok-scraper` | `client.tiktok.scrape()` | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
 | YouTube videos | `streamers/youtube-scraper` | `client.youtube.scrape()` | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** |
 | LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | `client.linkedin.jobs()` | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
-| Facebook posts | `apify/facebook-posts-scraper` | `client.facebook.posts()` | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** |
+| Facebook posts | `apify/facebook-posts-scraper` | `client.facebook.posts()` | $4.00 to **$0.45** | $2.00 to **$0.34** | **5x** |
 | Facebook comments | `apify/facebook-comments-scraper` | `client.facebook.comments()` | $2.00 to **$0.15** | $1.40 to **$0.12** | **11x** |
 | Meta Ad Library ads | `curious_coder/facebook-ads-library-scraper` | `client.meta_ads.search()` | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** |
 | Reddit posts | `automation-lab/reddit-scraper` | `client.reddit.search()` | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
 | Amazon products | `junglee/Amazon-crawler` | `client.amazon.products()` | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
 
 Run 23 Apify Actors from Python. Start a search, page through the results or reattach to a run by ID. The SDK requires Python 3.10+ and has no runtime dependencies.
 
@@ -74,7 +76,7 @@ reels = client.instagram_reels.search({"keywords": ["latte art"], "maxResultsPer
 
 ## Actors and methods
 
-Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 22, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.15 (Free) or $0.12 (Business) per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
+Prices are the list price per 1,000 result rows on the Apify Free and Business plans, read from the public Apify Store on December 24, 2026. There is no start fee and Apify platform usage is included. Facebook Posts Scraper also charges $0.15 (Free) or $0.12 (Business) per 1,000 comments when you turn on `includeComments`. Prices can change, so check each Actor's Store page.
 
 <!-- BEGIN ACTORS -->
 | Platform | Method | Preternix Actor | Actor ID | Per 1,000 rows, Free / Business | Column names `compat` can return |
@@ -98,7 +100,7 @@ Prices are the list price per 1,000 result rows on the Apify Free and Business p
 | Reddit | `client.reddit.comments()` | [Reddit Comments Scraper](https://apify.com/deepmine/reddit-comments-scraper) | `ahyFINjmc7xFdFeLg` | $0.15 / $0.12 | none, Preternix columns only |
 | Reddit | `client.reddit.subreddits()` | [Subreddit Scraper](https://apify.com/deepmine/subreddit-scraper) | `sh3I1h9R7jsOPPUOt` | $0.07 / $0.05 | none, Preternix columns only |
 | Amazon | `client.amazon.products()` | [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) | `GsN8igy4o34xIpKM8` | $0.25 / $0.19 | `junglee/amazon-crawler` |
-| Facebook | `client.facebook.posts()` | [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) | `XGivOUAkUfVQgA5h9` | $0.69 / $0.49 | `apify/facebook-posts-scraper` |
+| Facebook | `client.facebook.posts()` | [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) | `XGivOUAkUfVQgA5h9` | $0.45 / $0.34 | `apify/facebook-posts-scraper` |
 | Facebook | `client.facebook.comments()` | [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper) | `zr30S8WDFvgRPbIBF` | $0.15 / $0.12 | `apify/facebook-comments-scraper` |
 | Meta Ad Library | `client.meta_ads.search()` | [Facebook (Meta) Ads Library Scraper](https://apify.com/deepmine/meta-ad-library) | `wzZZyjZ3cBiGxpCix` | $0.13 / $0.10 | `curious_coder/facebook-ads-library-scraper` |
 | Google Search | `client.google_search.search()` | [Google Search Scraper](https://apify.com/deepmine/google-search-scraper) | `uc5ZtP1Rj3ehlCb5K` | $0.18 / $0.12 | `apify/google-search-scraper` |
